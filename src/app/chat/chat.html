@@ -1,0 +1,40 @@
+<h2>💬 Chat en temps réel</h2>
+
+@if (!connected) {
+  <div class="login-box">
+    <label>Pseudo :</label>
+    <input [(ngModel)]="pseudo" placeholder="Pseudo" />
+    <button (click)="joinChat()">Rejoindre</button>
+  </div>
+}
+
+@if (connected) {
+  <div class="chat-container">
+
+    <div class="users">
+      <h3>👥 Utilisateurs connectés :</h3>
+      <ul>
+        @for (user of users; track $index) {
+          <li>{{ user }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="chat-main">
+      <div class="messages">
+        <h3>Messages :</h3>
+        <ul>
+          @for (msg of messages; track $index) {
+            <li><b>{{ msg.pseudo }}:</b> {{ msg.message }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="send-box">
+        <input [(ngModel)]="message" placeholder="Ton message..." />
+        <button (click)="sendMessage()">Envoyer</button>
+      </div>
+    </div>
+
+  </div>
+}
